@@ -6,7 +6,7 @@
 window.WEDDING = {
   // [3] 신랑 · 신부
   groom: { ko: '정연호', en: 'Yeonho', full: 'Jung Yeonho', parents: '정시화 · 유성자' },
-  bride: { ko: '정현진', en: 'Hyeonjin', full: 'Jung Hyeonjin', parents: '정진중 · 손정민' },
+  bride: { ko: '정현진', en: 'Hyeonjin', full: 'Jung Hyeonjin', parents: '정진중 · 손정민(손영애)' },
 
   // [1] 예식 날짜와 시간 (한국 시간, +09:00 은 그대로 두세요)
   date: '2027-03-06T13:00:00+09:00',
@@ -84,13 +84,7 @@ window.WEDDING = {
       icon: '🅿️', title: '주차',
       items: [
         { label: '본관 (지상 1·2 주차장)', lines: ['약 200대 수용 · 2시간 무료'] },
-        { label: '이레빌딩 (제휴)', lines: ['약 450대 수용 · 3시간 무료'] }
-      ]
-    },
-    {
-      icon: '🚌', title: '셔틀버스',
-      items: [
-        { label: '이레빌딩 ↔ 웨딩홀', lines: ['셔틀버스 5대 상시 운행'] }
+        { label: '이레빌딩 (제휴)', lines: ['약 450대 수용 · 3시간 무료', '* 이레빌딩 주차 시 웨딩홀까지 셔틀버스(5대) 상시 운행'] }
       ]
     }
   ],
@@ -105,8 +99,8 @@ window.WEDDING = {
     ],
     bride: [
       { role: '신부',   bank: '신한', number: '110-486-013030', holder: '정현진' },
-      { role: '아버지', bank: '', number: '', holder: '' },
-      { role: '어머니', bank: '농협', number: '165-12-361687', holder: '' }
+      { role: '아버지', bank: '신협', number: '132-140-962339', holder: '정진중' },
+      { role: '어머니', bank: '농협', number: '165-12-361687', holder: '손정민' }
     ]
   },
 

@@ -140,3 +140,8 @@ body.blanc { font-family: var(--f-sans); font-weight: 400; letter-spacing: -.01e
 .blanc .ko-title.semi { font-weight: 400; -webkit-text-stroke: .35px currentColor; }
 .blanc .account .ko-title { margin-bottom: 14px; }
 .blanc .account-desc { margin: 0; font-family: var(--f-serif-ko); font-size: 14px; line-height: 1.95; color: #55514B; }
+
+/* 신랑·신부 이름 강조 */
+.blanc .couple strong { font-weight: 700; font-size: 16px; }
+/* 교통 안내의 * 참고 문구 */
+.blanc .dir-item p + p { margin-top: 2px; font-size: 13px; color: var(--muted); }
