@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Gowun+Batang:wght@400;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="css/style.css?v=20261205b">
-  <link rel="stylesheet" href="css/layout.css?v=20261205b">
-  <link rel="stylesheet" href="css/white.css?v=20261205b">
+  <link rel="stylesheet" href="css/style.css?v=20261205c">
+  <link rel="stylesheet" href="css/layout.css?v=20261205c">
+  <link rel="stylesheet" href="css/white.css?v=20261205c">
 </head>
 <body class="noir blanc">
   <main class="page">
@@ -96,6 +96,9 @@
         </button>
         <p class="counter" id="counter">1 / 1</p>
       </div>
+      <div class="gallery-scrubber">
+        <input id="galleryScrubber" type="range" min="0" max="0" step="1" value="0" aria-label="사진 이동">
+      </div>
       <div class="thumbs" id="thumbs" role="tablist" aria-label="사진 목록"></div>
     </section>
 
@@ -154,7 +157,7 @@
   </button>
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
-  <script src="js/config.js?v=20261205b"></script>
-  <script src="js/main.js?v=20261205b"></script>
+  <script src="js/config.js?v=20261205c"></script>
+  <script src="js/main.js?v=20261205c"></script>
 </body>
 </html>

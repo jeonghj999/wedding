@@ -176,7 +176,7 @@
   // 01.jpg, 02.jpg ... 를 순서대로 확인해서 있는 사진만 모읍니다.
   function probe(n) {
     return new Promise(function (resolve) {
-      var src = G.folder + pad(n) + '.' + G.ext + '?v=20261205b';
+      var src = G.folder + pad(n) + '.' + G.ext + '?v=20261205c';
       var img = new Image();
       img.onload = function () { resolve(src); };
       img.onerror = function () { resolve(null); };
@@ -225,6 +225,21 @@
         thumbs.querySelector('.thumb[aria-selected="true"]').focus();
       }
     });
+    var scrubber = $('galleryScrubber');
+    scrubber.max = String(Math.max(0, slides.length - 1));
+    scrubber.addEventListener('input', function () {
+      go(+scrubber.value, true);
+    });
+    function finishScrubbing() {
+      $('viewerTrack').classList.remove('scrubbing');
+      go(index);
+    }
+    scrubber.addEventListener('pointerdown', function () {
+      $('viewerTrack').classList.add('scrubbing');
+    });
+    scrubber.addEventListener('pointerup', finishScrubbing);
+    scrubber.addEventListener('pointercancel', finishScrubbing);
+    scrubber.addEventListener('change', finishScrubbing);
     go(0, true);
   }
 
@@ -232,6 +247,11 @@
     index = (i + slides.length) % slides.length;
     $('viewerTrack').style.transform = 'translateX(' + (-index * 100) + '%)';
     $('counter').textContent = (index + 1) + ' / ' + slides.length;
+    var scrubber = $('galleryScrubber');
+    if (scrubber) {
+      scrubber.value = String(index);
+      scrubber.style.setProperty('--progress', (slides.length > 1 ? index / (slides.length - 1) * 100 : 0) + '%');
+    }
     var thumbs = $('thumbs'), active = null;
     thumbs.querySelectorAll('.thumb').forEach(function (t, k) {
       var selected = k === index;
