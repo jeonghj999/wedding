@@ -94,8 +94,8 @@ window.WEDDING = {
   accounts: {
     groom: [
       { role: '신랑',   bank: '카카오뱅크', number: '3333-38-7194466', holder: '정연호' },
-      { role: '아버지', bank: '', number: '', holder: '' },
-      { role: '어머니', bank: '', number: '', holder: '' }
+      { role: '아버지', bank: '농협', number: '351-0156-0647-93', holder: '정시화' },
+      { role: '어머니', bank: '새마을금고', number: '9003-2387-22212', holder: '유성자' }
     ],
     bride: [
       { role: '신부',   bank: '신한', number: '110-486-013030', holder: '정현진' },
