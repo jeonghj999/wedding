@@ -209,9 +209,21 @@
     $('thumbs').innerHTML = slides.map(function (s, i) {
       return '<button class="thumb" type="button" role="tab" data-i="' + i + '" aria-label="사진 ' + (i + 1) + '">' + cell(s) + '</button>';
     }).join('');
-    $('thumbs').addEventListener('click', function (e) {
+    var thumbs = $('thumbs');
+    thumbs.addEventListener('click', function (e) {
       var b = e.target.closest('.thumb');
       if (b) go(+b.dataset.i);
+    });
+    thumbs.addEventListener('keydown', function (e) {
+      var b = e.target.closest('.thumb');
+      if (!b) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        var next = e.key === 'Home' ? 0 : e.key === 'End' ? slides.length - 1 :
+          +b.dataset.i + (e.key === 'ArrowRight' ? 1 : -1);
+        go(next);
+        thumbs.querySelector('.thumb[aria-selected="true"]').focus();
+      }
     });
     go(0, true);
   }
@@ -222,11 +234,17 @@
     $('counter').textContent = (index + 1) + ' / ' + slides.length;
     var thumbs = $('thumbs'), active = null;
     thumbs.querySelectorAll('.thumb').forEach(function (t, k) {
-      t.setAttribute('aria-selected', k === index ? 'true' : 'false');
-      if (k === index) active = t;
+      var selected = k === index;
+      t.setAttribute('aria-selected', selected ? 'true' : 'false');
+      t.tabIndex = selected ? 0 : -1;
+      if (selected) active = t;
     });
     if (active && !instant) {
-      thumbs.scrollTo({ left: active.offsetLeft - thumbs.clientWidth / 2 + active.clientWidth / 2, behavior: 'smooth' });
+      var stripRect = thumbs.getBoundingClientRect();
+      var activeRect = active.getBoundingClientRect();
+      var left = thumbs.scrollLeft + activeRect.left - stripRect.left -
+        (thumbs.clientWidth - active.clientWidth) / 2;
+      thumbs.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
     }
   }
   $('prevBtn').addEventListener('click', function () { go(index - 1); });

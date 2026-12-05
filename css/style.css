@@ -314,6 +314,10 @@ button { font: inherit; color: inherit; }
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 24px;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  user-select: none;
 }
 .thumbs::-webkit-scrollbar { display: none; }
 .thumb {
