@@ -340,7 +340,6 @@ button { font: inherit; color: inherit; }
   width: 8px;
   height: 8px;
   margin-top: -3px;
-  border: 1px solid var(--paper);
   border-radius: 50%;
   background: #67635E;
   appearance: none;
@@ -349,7 +348,6 @@ button { font: inherit; color: inherit; }
 .gallery-scrubber input::-moz-range-thumb {
   width: 8px;
   height: 8px;
-  border: 1px solid var(--paper);
   border-radius: 50%;
   background: #67635E;
 }
