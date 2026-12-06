@@ -45,7 +45,30 @@ window.WEDDING = {
   gallery: {
     folder: 'images/gallery/',
     max: 30,         // 최대 몇 장까지 찾을지
-    ext: 'jpg'       // 파일 확장자 (jpg / jpeg / png / webp)
+    ext: 'jpg',      // 파일 확장자 (jpg / jpeg / png / webp)
+    order: [
+      'images/gallery/24.jpg',
+      'images/gallery/15.jpg',
+      'images/gallery/16.jpg',
+      'images/gallery/20.jpg',
+      'images/gallery/21.jpg',
+      'images/gallery/09.jpg',
+      'images/gallery/18.jpg',
+      'images/gallery/25.jpg',
+      'images/gallery/08.jpg',
+      'images/gallery/03.jpg',
+      'images/gallery/06.jpg',
+      'images/gallery/04.jpg',
+      'images/gallery/13.jpg',
+      'images/gallery/17.jpg',
+      'images/gallery/23.jpg',
+      'images/gallery/14.jpg',
+      'images/gallery/12.jpg',
+      'images/gallery/19.jpg',
+      'images/gallery/05.jpg',
+      'images/gallery/01.jpg',
+      'images/gallery/02.jpg'
+    ]
   },
 
   // [7] 예식장

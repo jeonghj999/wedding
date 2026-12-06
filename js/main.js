@@ -174,9 +174,10 @@
   var index = 0;
 
   // 01.jpg, 02.jpg ... 를 순서대로 확인해서 있는 사진만 모읍니다.
-  function probe(n) {
+  function probe(n) { return probeSrc(G.folder + pad(n) + '.' + G.ext); }
+  function probeSrc(path) {
     return new Promise(function (resolve) {
-      var src = G.folder + pad(n) + '.' + G.ext + '?v=20261206a';
+      var src = path + '?v=20261206c';
       var img = new Image();
       img.onload = function () { resolve(src); };
       img.onerror = function () { resolve(null); };
@@ -184,7 +185,8 @@
     });
   }
   var checks = [];
-  for (var n = 1; n <= G.max; n++) checks.push(probe(n));
+  if (G.order && G.order.length) checks = G.order.map(probeSrc);
+  else for (var n = 1; n <= G.max; n++) checks.push(probe(n));
   Promise.all(checks).then(function (found) {
     photos = found.filter(Boolean);
     if (photos.length) {
