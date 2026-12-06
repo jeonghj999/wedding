@@ -47,6 +47,7 @@ window.WEDDING = {
     max: 30,         // 최대 몇 장까지 찾을지
     ext: 'jpg',      // 파일 확장자 (jpg / jpeg / png / webp)
     order: [
+      'images/gallery/26.jpg',
       'images/gallery/24.jpg',
       'images/gallery/15.jpg',
       'images/gallery/16.jpg',

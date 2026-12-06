@@ -177,7 +177,7 @@
   function probe(n) { return probeSrc(G.folder + pad(n) + '.' + G.ext); }
   function probeSrc(path) {
     return new Promise(function (resolve) {
-      var src = path + '?v=20261206c';
+      var src = path + '?v=20261206d';
       var img = new Image();
       img.onload = function () { resolve(src); };
       img.onerror = function () { resolve(null); };
