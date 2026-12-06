@@ -176,7 +176,7 @@
   // 01.jpg, 02.jpg ... 를 순서대로 확인해서 있는 사진만 모읍니다.
   function probe(n) {
     return new Promise(function (resolve) {
-      var src = G.folder + pad(n) + '.' + G.ext + '?v=20261205f';
+      var src = G.folder + pad(n) + '.' + G.ext + '?v=20261206a';
       var img = new Image();
       img.onload = function () { resolve(src); };
       img.onerror = function () { resolve(null); };

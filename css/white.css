@@ -96,8 +96,8 @@ body.blanc { font-family: var(--f-sans); font-weight: 400; letter-spacing: -.01e
 /* 표지 바로 아래 '언제·어디' 두 줄 */
 .kv-info { padding: 8px 24px 4px; text-align: center; background: var(--paper); }
 .kv-info p { margin: 0; font-family: var(--f-serif-ko); color: var(--ink); }
-.kv-info-date { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
-.kv-info-place { margin-top: 6px !important; font-size: 15px; color: #55514B !important; }
+.kv-info-date { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.kv-info-place { margin-top: 6px !important; font-size: 16px; color: #55514B !important; }
 
 /* 표지 이름(한글) */
 .blanc .kv-name { font-family: var(--f-serif-ko); font-style: normal; font-weight: 700; font-size: 15px; letter-spacing: .12em; text-transform: none; }
@@ -145,3 +145,13 @@ body.blanc { font-family: var(--f-sans); font-weight: 400; letter-spacing: -.01e
 .blanc .couple strong { font-weight: 700; font-size: 16px; }
 /* 교통 안내의 * 참고 문구 */
 .blanc .dir-item p + p { margin-top: 2px; font-size: 13px; color: var(--muted); }
+
+/* 일요일부터 토요일까지 7열로 표시 */
+.blanc table.calendar { display: table; width: 100%; max-width: 340px; table-layout: fixed; border-collapse: collapse; margin: 14px auto 18px; }
+.blanc table.calendar th, .blanc table.calendar td { display: table-cell; width: calc(100% / 7); height: 38px; padding: 0; text-align: center; vertical-align: middle; }
+.blanc table.calendar thead { display: table-header-group; }
+.blanc table.calendar tbody { display: table-row-group; }
+.blanc table.calendar tr { display: table-row; }
+.blanc table.calendar th { color: var(--muted); font-size: 12px; font-weight: 500; }
+.blanc table.calendar th.sun, .blanc table.calendar td.sun { color: #B97F86; }
+.blanc table.calendar td.day-mark { color: #fff; }
